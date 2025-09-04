@@ -17,7 +17,7 @@ Role
 ## API 명세서
 | 구분                        | 내용                                                                                                                                                                               |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Endpoint              | POST /api/auth/login/kakao                                                                                                                                                     |
+| Endpoint              | POST /api/v1/login/kakao                                                                                                                                                     |
 | Description           | 카카오 OAuth2 인증 후 사용자 로그인/회원가입 처리                                                                                                                                                  |
 | Request Header        | Authorization: Bearer {kakao_access_token}                                                                                                                                     |
 | Request Body          | 없음 (카카오 인증 서버에서 받은 토큰을 헤더에 포함)                                                                                                                                                   |
