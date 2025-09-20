@@ -78,7 +78,7 @@ eduCooN(Study Co-On)은 온라인 스터디룸 기반 협업 서비스입니다.
 | Endpoint | Method | Description | Request | Response |
 | -------- | ------ | ----------- | ------- | -------- |
 | /api/todos | `POST` | TODO 생성 | { "member_id": 1, "content": "JPA 챕터 5 읽기" } | 201 Created { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } |
-| /api/todos/{member_id} | `GET` | 특정 멤버의 TODO 목록 조회 | 없음 | 200 OK [ { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } ] |
+| /api/members/{member_id}/todos | `GET` | 특정 멤버의 TODO 목록 조회 | 없음 | 200 OK [ { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } ] |
 | /api/todos/{todo_id} | `PUT` | TODO 완료 여부 수정 | { "is_completed": true } | 200 OK { "todo_id": 1, "is_completed": true } |
 
 ---
