@@ -57,63 +57,35 @@ eduCooN(Study Co-On)은 온라인 스터디룸 기반 협업 서비스입니다.
 ## 3. API 명세서
 
 ### 인증 API
-| 구분                        | 내용 |
-| --------------------------- | ---- |
-| **Endpoint**                | POST /api/auth/login/kakao |
-| **Description**             | 카카오 OAuth2 인증 후 로그인/회원가입 |
-| **Request Header**          | Authorization: Bearer {kakao_access_token} |
-| **Request Body**            | 없음 |
-| **Response (성공)**         | 200 OK <br>{ "token": "JWT토큰" } |
-| **Response (회원가입)**     | 201 Created <br>{ "message": "회원가입 완료", "userId": 1 } |
-| **Response (실패)**         | 401 Unauthorized <br>500 Internal Server Error |
+| Endpoint | Method | Description | Request | Response |
+| -------- | ------ | ----------- | ------- | -------- |
+| /api/auth/login/kakao | `POST` | 카카오 OAuth2 인증 후 로그인/회원가입 | Header: Authorization: Bearer {kakao_access_token} | 200 OK { "token": "JWT토큰" }<br>201 Created { "message": "회원가입 완료", "userId": 1 }<br>401 Unauthorized<br>500 Internal Server Error |
 
 ---
 
 ### 스터디룸 API
-#### 1. 스터디룸 생성
-- **POST /api/studyrooms**  
-- Request: { "title": "JPA 스터디", "max_members": 10, "is_public": false, "password": "1234" }  
-- Response: 201 Created { "room_id": 1, "title": "JPA 스터디" }
-
-#### 2. 스터디룸 목록 조회
-- **GET /api/studyrooms?page=0&size=10**  
-- Response: 200 OK { "totalPages": 3, "rooms": [...] }
-
-#### 3. 스터디룸 상세 조회
-- **GET /api/studyrooms/{room_id}**  
-- Response: 200 OK { "room_id": 1, "title": "JPA 스터디", "members": [...] }
-
-#### 4. 스터디룸 참여
-- **POST /api/studyrooms/{room_id}/join**  
-- Request: { "password": "1234", "goal": "JPA 학습 완료" }  
-- Response: 200 OK { "message": "참여 성공" }
-
-#### 5. 스터디룸 나가기
-- **DELETE /api/studyrooms/{room_id}/members/me**  
-- Response: 204 No Content
+| Endpoint | Method | Description | Request | Response |
+| -------- | ------ | ----------- | ------- | -------- |
+| /api/studyrooms | `POST` | 스터디룸 생성 | { "title": "JPA 스터디", "max_members": 10, "is_public": false, "password": "1234" } | 201 Created { "room_id": 1, "title": "JPA 스터디" } |
+| /api/studyrooms | `GET` | 스터디룸 목록 조회 (페이징) | Query: page, size | 200 OK { "totalPages": 3, "rooms": [...] } |
+| /api/studyrooms/{room_id} | `GET` | 특정 스터디룸 상세 조회 | 없음 | 200 OK { "room_id": 1, "title": "JPA 스터디", "members": [...] } |
+| /api/studyrooms/{room_id}/join | `POST` | 스터디룸 참여 | { "password": "1234", "goal": "JPA 학습 완료" } | 200 OK { "message": "참여 성공" } |
+| /api/studyrooms/{room_id}/members/me | `DELETE` | 스터디룸 나가기 | 없음 | 204 No Content |
 
 ---
 
 ### TODO API
-#### 1. TODO 생성
-- **POST /api/todos**  
-- Request: { "member_id": 1, "content": "JPA 챕터 5 읽기" }  
-- Response: 201 Created { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false }
-
-#### 2. TODO 조회
-- **GET /api/todos/{member_id}**  
-- Response: 200 OK [ { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } ]
-
-#### 3. TODO 완료 처리
-- **PUT /api/todos/{todo_id}**  
-- Request: { "is_completed": true }  
-- Response: 200 OK { "todo_id": 1, "is_completed": true }
+| Endpoint | Method | Description | Request | Response |
+| -------- | ------ | ----------- | ------- | -------- |
+| /api/todos | `POST` | TODO 생성 | { "member_id": 1, "content": "JPA 챕터 5 읽기" } | 201 Created { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } |
+| /api/todos/{member_id} | `GET` | 특정 멤버의 TODO 목록 조회 | 없음 | 200 OK [ { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } ] |
+| /api/todos/{todo_id} | `PUT` | TODO 완료 여부 수정 | { "is_completed": true } | 200 OK { "todo_id": 1, "is_completed": true } |
 
 ---
 
 ## 4. 시스템 아키텍처 (초안)
 - Frontend: React / Vue (미정)
-- Backend: Node.js (Express)
+- Backend: Spring Boot, Django
 - DB: MySQL
 - Auth: JWT + Kakao OAuth2
 
