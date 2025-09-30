@@ -13,7 +13,7 @@ eduCooN(Study Co-On)은 온라인 스터디룸 기반 협업 서비스입니다.
 #### Users
 | 컬럼명   | 타입   | 키  | 설명   |
 | -------- | ------ | --- | ------ |
-| id       | Int    | PK  | 사용자 아이디 |
+| id       | Long   | PK  | 사용자 아이디 |
 | nickname | String |     | 닉네임 |
 | email    | String |     | 이메일 |
 | role     | String | FK  | 권한(Role) |
@@ -26,7 +26,7 @@ eduCooN(Study Co-On)은 온라인 스터디룸 기반 협업 서비스입니다.
 #### StudyRooms
 | 컬럼명          | 타입   | 키  | 설명                  |
 | --------------- | ------ | --- | --------------------- |
-| room_id         | Int    | PK  | 스터디룸 ID           |
+| room_id         | Long   | PK  | 스터디룸 ID           |
 | title           | String |     | 스터디룸 이름         |
 | state           | String |     | 상태 (Focus, Rest, Question) |
 | max_members     | Int    |     | 최대 인원수           |
@@ -34,21 +34,21 @@ eduCooN(Study Co-On)은 온라인 스터디룸 기반 협업 서비스입니다.
 | password        | String |     | 비공개 시 비밀번호     |
 | is_active       | Bool   |     | 활성화 여부           |
 | can_enter_on_focus | Bool |     | 집중타임 입장 가능 여부 |
-| host_id         | Int    | FK  | 방장 ID (Users.id)    |
+| host_id         | Long   | FK  | 방장 ID (Users.id)    |
 
 #### RoomMembers
 | 컬럼명   | 타입   | 키  | 설명        |
 | -------- | ------ | --- | ----------- |
-| member_id| Int    | PK  | 멤버 ID     |
+| member_id| Long   | PK  | 멤버 ID     |
 | goal     | String |     | 개인 목표   |
-| user_id  | Int    | FK  | 사용자 ID   |
-| room_id  | Int    | FK  | 스터디룸 ID |
+| user_id  | Long   | FK  | 사용자 ID   |
+| room_id  | Long   | FK  | 스터디룸 ID |
 
 #### TodoItems
 | 컬럼명     | 타입   | 키  | 설명           |
 | ---------- | ------ | --- | -------------- |
-| todo_id    | Int    | PK  | TODO ID        |
-| member_id  | Int    | FK  | 멤버 ID        |
+| todo_id    | Long   | PK  | TODO ID        |
+| member_id  | Long   | FK  | 멤버 ID        |
 | content    | String |     | 세부 내용      |
 | is_completed | Bool |     | 완료 여부      |
 
