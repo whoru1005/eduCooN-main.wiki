@@ -70,16 +70,10 @@ eduCooN(Study Co-On)은 온라인 스터디룸 기반 협업 서비스입니다.
 | /api/studyrooms | `GET` | 스터디룸 목록 조회 (페이징) | Query: page, size | 200 OK { "totalPages": 3, "rooms": [...] } |
 | /api/studyrooms/{room_id} | `GET` | 특정 스터디룸 상세 조회 | 없음 | 200 OK { "room_id": 1, "title": "JPA 스터디", "members": [...] } |
 | /api/studyrooms/{room_id}/join | `POST` | 스터디룸 참여 | { "password": "1234", "goal": "JPA 학습 완료" } | 200 OK { "message": "참여 성공" } |
-| /api/studyrooms/{room_id}/members/me | `DELETE` | 스터디룸 나가기 | 없음 | 204 No Content |
-
----
-
-### TODO API
-| Endpoint | Method | Description | Request | Response |
-| -------- | ------ | ----------- | ------- | -------- |
-| /api/todos | `POST` | TODO 생성 | { "member_id": 1, "content": "JPA 챕터 5 읽기" } | 201 Created { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } |
-| /api/todos/{todo_id} | `PUT` | TODO 완료 여부 수정 | { "is_completed": true } | 200 OK { "todo_id": 1, "is_completed": true } |
-| /api/members/{member_id}/todos | `GET` | 특정 멤버의 TODO 목록 조회 | 없음 | 200 OK [ { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } ] |
+| /api/studyrooms/{room_id}/leave | `DELETE` | 스터디룸 나가기 | 없음 | 204 No Content |
+| /api/studyrooms/{room_id}/todos | `POST` | TODO 생성 | { "member_id": 1, "content": "JPA 챕터 5 읽기" } | 201 Created { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } |
+| /api/studyrooms/todos/{todo_id} | `PATCH` | TODO 완료 여부 수정 | { "is_completed": true } | 200 OK { "todo_id": 1, "is_completed": true } |
+| /api/studyrooms/{room_id}/{member_id}/todos | `GET` | 특정 멤버의 TODO 목록 조회 | 없음 | 200 OK [ { "todo_id": 1, "content": "JPA 챕터 5 읽기", "is_completed": false } ] |
 
 ---
 
